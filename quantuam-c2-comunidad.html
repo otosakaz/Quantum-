@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantuam C2 | Comunidad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --azul-fondo: #050a18;
+            --azul-card: #0f172a;
+            --azul-acento: #38bdf8;
+            --texto: #f1f5f9;
+            --borde: #1e293b;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--azul-fondo);
+            color: var(--texto);
+        }
+
+        header {
+            background: var(--azul-card);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--azul-acento);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .sidebar-left div {
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .sidebar-left div:hover { background: var(--azul-card); color: var(--azul-acento); }
+
+        .feed { display: flex; flex-direction: column; gap: 20px; }
+
+        .create-post {
+            background: var(--azul-card);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--borde);
+        }
+
+        textarea {
+            width: 100%;
+            background: #1e293b;
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        .post {
+            background: var(--azul-card);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--borde);
+        }
+
+        .post-user { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: bold; }
+        .avatar { width: 35px; height: 35px; background: var(--azul-acento); border-radius: 50%; }
+
+        .comments-box {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid var(--borde);
+        }
+        .comment {
+            background: #1e293b;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-right {
+            background: var(--azul-card);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--borde);
+            height: fit-content;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .chat-item:hover { background: #1e293b; }
+        .status { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; }
+
+        .btn {
+            background: var(--azul-acento);
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar-left, .sidebar-right { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="font-weight: bold; color: var(--azul-acento);">QUANTUAM C2</div>
+    <div><i class="fas fa-search"></i></div>
+</header>
+
+<div class="container">
+
+    <aside class="sidebar-left">
+        <div><i class="fas fa-home"></i> Inicio</div>
+        <div><i class="fas fa-exclamation-circle"></i> Reportar Problema</div>
+        <div><i class="fas fa-graduation-cap"></i> Grados</div>
+        <div><i class="fas fa-cog"></i> Configuración</div>
+    </aside>
+
+    <main class="feed">
+        <section class="create-post">
+            <strong>Publicar situación</strong>
+            <textarea placeholder="¿Qué está pasando en la escuela?"></textarea>
+            <div style="text-align: right;">
+                <button class="btn">Publicar</button>
+            </div>
+        </section>
+
+        <article class="post">
+            <div class="post-user">
+                <div class="avatar"></div>
+                <span>Anónimo (Reporte)</span>
+            </div>
+            <p>Los baños del segundo piso no tienen agua desde la mañana. ¿Alguien sabe si lo van a arreglar?</p>
+
+            <div class="comments-box">
+                <div class="comment"><strong>Mantenimiento:</strong> Ya estamos revisando la bomba.</div>
+                <div class="comment"><strong>Alumno_12:</strong> Confirmo, está todo cerrado.</div>
+                <input type="text" placeholder="Escribe un comentario..." style="width:100%; background:none; border:1px solid #334155; color:white; padding:5px; margin-top:10px; border-radius:5px;">
+            </div>
+        </article>
+    </main>
+
+    <aside class="sidebar-right">
+        <h4 style="margin-top:0">Mensajes Directos</h4>
+        <div class="chat-item">
+            <div class="avatar"></div>
+            <div style="flex:1">Prof. Martínez</div>
+            <div class="status"></div>
+        </div>
+        <div class="chat-item">
+            <div class="avatar"></div>
+            <div style="flex:1">Presidente Sociedad</div>
+            <div class="status" style="background:gray"></div>
+        </div>
+        <button class="btn" style="width:100%; margin-top:15px; font-size: 0.8rem;">Iniciar Chat Privado</button>
+    </aside>
+
+</div>
+
+</body>
+</html>
